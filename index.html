@@ -6,32 +6,46 @@
 <title>FSOCIETY - OSINT</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#000;color:#ff1a1a;font-family:'Courier New',monospace;overflow:hidden;height:100vh}
+body{background:#000;color:#ff1a1a;font-family:'Courier New',monospace;height:100vh;overflow:hidden}
 canvas{position:fixed;top:0;left:0;z-index:1}
-#intro{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:#000}
-#made{font-size:clamp(28px,6vw,64px);font-weight:bold;letter-spacing:3px;color:#ff1a1a;text-shadow:0 0 20px #ff0000,0 0 40px #ff0000;opacity:0;animation:glitch 2.5s forwards}
-@keyframes glitch{
-0%{opacity:0;transform:scale(.8)}
-10%{opacity:1;transform:translateX(-5px)}
-20%{opacity:.2;transform:translateX(5px)}
-30%{opacity:1;transform:translateX(-3px)}
-50%{opacity:1;transform:scale(1)}
-80%{opacity:1}
-100%{opacity:0;transform:scale(1.1)}
-}
-#main{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.7);overflow-y:auto}
-h1{font-size:clamp(50px,12vw,130px);line-height:.9;letter-spacing:-2px;text-align:center;color:#fff;text-shadow:3px 3px 0 #ff0000,0 0 30px #ff0000}
+#intro{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:#000}
+#made{font-size:clamp(28px,6vw,64px);font-weight:bold;letter-spacing:3px;color:#ff1a1a;text-shadow:0 0 20px #f00,0 0 40px #f00;opacity:0;animation:glitch 2.5s forwards}
+@keyframes glitch{0%{opacity:0}10%{opacity:1;transform:translateX(-5px)}20%{opacity:.2;transform:translateX(5px)}30%{opacity:1}80%{opacity:1}100%{opacity:0}}
+#main{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.72);overflow-y:auto}
+h1{font-size:clamp(50px,12vw,130px);line-height:.9;color:#fff;text-shadow:3px 3px 0 #ff0000,0 0 30px #ff0000;text-align:center}
 h1 span{color:#ff1a1a}
-.sub{margin-top:6px;letter-spacing:5px;font-size:12px;color:#ff6b6b}
+.sub{letter-spacing:5px;font-size:12px;color:#ff6b6b;margin-top:6px}
 .boxes{display:flex;gap:16px;margin-top:18px;width:min(780px,95vw)}
 .box{flex:1;border:2px solid #ff1a1a;background:rgba(20,0,0,.88);padding:14px;box-shadow:0 0 25px rgba(255,0,0,.4)}
 .box h2{font-size:13px;border-bottom:1px solid #ff1a1a;padding-bottom:8px;margin-bottom:8px;color:#fff;text-align:center}
 .box button{display:block;width:100%;background:transparent;border:1px solid #ff1a1a;color:#ff6b6b;padding:10px;margin:6px 0;font-family:inherit;font-size:13px;cursor:pointer;text-align:left}
 .box button:hover{background:#ff1a1a;color:#000}
 .box button b{color:#fff}
-#msg{margin-top:12px;min-height:20px;font-size:13px;color:#fff;text-align:center;padding:0 10px}
-.footer{margin-top:8px;font-size:11px;opacity:.7;letter-spacing:2px}
+.box button.hot{border-color:#fff;color:#fff;background:rgba(255,0,0,.25)}
+#msg{margin-top:12px;min-height:20px;color:#fff;font-size:13px;text-align:center}
+.footer{font-size:11px;opacity:.7;letter-spacing:2px;margin-top:8px}
 @media(max-width:600px){.boxes{flex-direction:column}}
+/* OPENARCHIVE MODAL */
+#oa{position:fixed;inset:0;z-index:30;display:none;background:rgba(0,0,0,.92);overflow-y:auto;padding:20px}
+.oa-wrap{max-width:760px;margin:0 auto;border:2px solid #ff1a1a;background:#0a0000;padding:18px;box-shadow:0 0 30px rgba(255,0,0,.5)}
+.oa-top{display:flex;justify-content:space-between;align-items:center}
+.oa-top h2{font-size:26px;color:#fff;letter-spacing:1px}
+.oa-top h2 span{color:#ff1a1a}
+.close{background:#ff1a1a;border:none;color:#000;font-weight:bold;padding:8px 14px;cursor:pointer;font-family:inherit}
+.oa-sub{font-size:11px;letter-spacing:3px;margin:6px 0 14px;color:#ff6b6b}
+.oa-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.oa-card{border:1px solid #ff1a1a;padding:12px;background:#120000}
+.oa-card h3{font-size:13px;color:#fff;margin-bottom:6px}
+.oa-card p{font-size:12px;color:#ff9a9a;line-height:1.5}
+.oa-card .num{font-size:28px;color:#fff;font-weight:bold}
+.oa-big{margin-top:12px;border:1px solid #ff1a1a;padding:14px}
+.oa-big h3{color:#fff;font-size:16px}
+.oa-big p{font-size:12px;color:#ff9a9a;margin-top:6px;line-height:1.6}
+.oa-bar{margin-top:12px;display:flex;gap:8px}
+.oa-bar input{flex:1;background:#000;border:1px solid #ff1a1a;color:#fff;padding:11px;font-family:inherit}
+.oa-bar button{background:#ff1a1a;border:none;color:#000;font-weight:bold;padding:11px 16px;cursor:pointer;font-family:inherit}
+.oa-foot{margin-top:12px;font-size:11px;opacity:.7;text-align:center}
+@media(max-width:600px){.oa-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -44,21 +58,57 @@ h1 span{color:#ff1a1a}
 <div class="boxes">
 <div class="box">
 <h2>[ 01 ] MAIN MENU - OSINT</h2>
-<button onclick="say('>> USERNAME SEARCH // ENTER USERNAME')"><b>01.</b> USERNAME SEARCH</button>
-<button onclick="say('>> EMAIL LOOKUP // ENTER EMAIL')"><b>02.</b> EMAIL LOOKUP</button>
-<button onclick="say('>> PHONE LOOKUP // ENTER NUMBER')"><b>03.</b> PHONE LOOKUP</button>
-<button onclick="say('>> DOMAIN INFO // ENTER DOMAIN')"><b>04.</b> DOMAIN INFO</button>
+<button onclick="say('>> USERNAME SEARCH // DEMO')"><b>01.</b> USERNAME SEARCH</button>
+<button onclick="say('>> EMAIL LOOKUP // DEMO')"><b>02.</b> EMAIL LOOKUP</button>
+<button onclick="say('>> PHONE LOOKUP // DEMO')"><b>03.</b> PHONE LOOKUP</button>
+<button onclick="say('>> DOMAIN INFO // DEMO')"><b>04.</b> DOMAIN INFO</button>
 </div>
 <div class="box">
 <h2>[ 02 ] TOOLS - OSINT</h2>
-<button onclick="say('>> IP LOOKUP // ENTER IP ADDRESS')"><b>01.</b> IP LOOKUP</button>
-<button onclick="say('>> SOCIAL MEDIA SEARCH // ENTER USERNAME')"><b>02.</b> SOCIAL MEDIA SEARCH</button>
-<button onclick="say('>> IMAGE SEARCH // UPLOAD IMAGE')"><b>03.</b> REVERSE IMAGE SEARCH</button>
-<button onclick="say('>> BREACH CHECK // ENTER EMAIL')"><b>04.</b> DATA BREACH CHECK</button>
+<button class="hot" onclick="openOA()"><b>★</b> OPENARCHIVEX - OPEN</button>
+<button onclick="say('>> IP LOOKUP // DEMO')"><b>01.</b> IP LOOKUP</button>
+<button onclick="say('>> SOCIAL MEDIA SEARCH // DEMO')"><b>02.</b> SOCIAL MEDIA SEARCH</button>
+<button onclick="say('>> REVERSE IMAGE SEARCH // DEMO')"><b>03.</b> REVERSE IMAGE SEARCH</button>
 </div>
 </div>
 <div id="msg">made by 0nxghtm4re // SELECT A TOOL</div>
 <div class="footer">MADE BY 0nxghtm4re - VISUAL DEMO ONLY</div>
+</div>
+
+<div id="oa">
+<div class="oa-wrap">
+<div class="oa-top"><h2>OPEN<span>ARCHIVEX</span></h2><button class="close" onclick="closeOA()">X CLOSE</button></div>
+<div class="oa-sub">01/08 - DISCORD ID LOOKUP // VISUAL DEMO - NO REAL DATA</div>
+
+<div class="oa-bar">
+<input id="oaInput" placeholder="Enter Discord ID / Username / Email... (demo only)">
+<button onclick="fakeSearch()">SEARCH</button>
+</div>
+<div id="oaMsg" style="margin-top:10px;font-size:12px;color:#fff">READY TO SEARCH...</div>
+
+<div class="oa-grid" style="margin-top:14px">
+<div class="oa-card"><h3>01 // DISCORD ID LOOKUP</h3><p>Find public profile info linked to a Discord ID. Demo only.</p></div>
+<div class="oa-card"><h3>02 // LINKED ACCOUNTS</h3><p>See which accounts are linked together. Demo only.</p></div>
+<div class="oa-card"><h3>03 // ONE SEARCH BAR</h3><p>Search all sources from one place. Demo only.</p></div>
+<div class="oa-card"><h3>04 // SEARCHING ALL SOURCES</h3><div class="num">22 SOURCES.</div><p>Scanning public demo sources...</p></div>
+<div class="oa-card"><h3>05 // STEALER LOG DETAILS</h3><p>Check if credentials appeared in public leaks. Demo only.</p></div>
+<div class="oa-card"><h3>06 // DATA BREACH CHECK</h3><p>Check breach history. Demo only.</p></div>
+</div>
+
+<div class="oa-big">
+<h3>OSINT / FINAL REPORT - INVESTIGATION SUMMARY</h3>
+<p>
+EMAIL ADDRESS: j•••••@example.com [DEMO]<br>
+FULL NAME: [REDACTED]<br>
+IP ADDRESS: 83.••.••.•• [DEMO]<br>
+ROBLOX ACCOUNT: LINKED - HANDLE MASKED<br>
+STEAM ACCOUNT: LINKED - HANDLE MASKED<br>
+STEALER LOG: 0 RECORDS IN DEMO<br>
+</p>
+<p style="color:#fff;margin-top:8px">⚠ THIS IS A VISUAL DEMO. NO REAL PERSON'S DATA IS SHOWN OR SEARCHED.</p>
+</div>
+<div class="oa-foot">MADE BY 0nxghtm4re // FSOCIETY VISUAL</div>
+</div>
 </div>
 
 <script>
@@ -67,21 +117,16 @@ const ctx=canvas.getContext('2d');
 function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
 resize();addEventListener('resize',resize);
 const chars='01FSOCIETY$#@%&*+=<>/?';
-let drops=[];
-for(let i=0;i<200;i++) drops[i]=Math.random()*-100;
-function draw(){
-ctx.fillStyle='rgba(0,0,0,0.08)';ctx.fillRect(0,0,canvas.width,canvas.height);
-ctx.fillStyle='#ff1a1a';ctx.font='14px monospace';
-for(let i=0;i<drops.length;i++){
-let ch=chars[Math.floor(Math.random()*chars.length)];
-let x=i*20;let y=drops[i]*20;
-ctx.fillText(ch,x,y);
-if(y>canvas.height && Math.random()>0.98) drops[i]=0;
-drops[i]++;
-}
-}
+let drops=[];for(let i=0;i<200;i++) drops[i]=Math.random()*-100;
+function draw(){ctx.fillStyle='rgba(0,0,0,0.08)';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#ff1a1a';ctx.font='14px monospace';for(let i=0;i<drops.length;i++){let ch=chars[Math.floor(Math.random()*chars.length)];let x=i*20;let y=drops[i]*20;ctx.fillText(ch,x,y);if(y>canvas.height && Math.random()>0.98) drops[i]=0;drops[i]++;}}
 setInterval(draw,33);
 function say(t){document.getElementById('msg').textContent=t}
+function openOA(){document.getElementById('oa').style.display='block'}
+function closeOA(){document.getElementById('oa').style.display='none'}
+function fakeSearch(){
+let v=document.getElementById('oaInput').value || 'demo_user';
+document.getElementById('oaMsg').textContent='SEARCHING SOURCES FOR "'+v+'" ... 7 RECORDS FOUND (DEMO - NO REAL DATA)';
+}
 setTimeout(()=>{document.getElementById('intro').style.display='none';document.getElementById('main').style.display='flex'},3000);
 </script>
 </body>
