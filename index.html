@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FSOCIETY</title>
+<title>FSOCIETY - OSINT</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#000;color:#ff1a1a;font-family:'Courier New',monospace;overflow:hidden;height:100vh}
@@ -19,18 +19,18 @@ canvas{position:fixed;top:0;left:0;z-index:1}
 80%{opacity:1}
 100%{opacity:0;transform:scale(1.1)}
 }
-#main{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.7)}
-h1{font-size:clamp(50px,12vw,130px);line-height:.9;letter-spacing:-2px;text-align:center;color:#fff;text-shadow:3px 3px 0 #ff0000,0 0 30px #ff0000;animation:flicker 2s infinite}
+#main{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.7);overflow-y:auto}
+h1{font-size:clamp(50px,12vw,130px);line-height:.9;letter-spacing:-2px;text-align:center;color:#fff;text-shadow:3px 3px 0 #ff0000,0 0 30px #ff0000}
 h1 span{color:#ff1a1a}
-@keyframes flicker{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.3}94%{opacity:1}96%{opacity:.5}97%{opacity:1}}
-.boxes{display:flex;gap:16px;margin-top:20px;width:min(760px,95vw)}
-.box{flex:1;border:2px solid #ff1a1a;background:rgba(20,0,0,.85);padding:14px;box-shadow:0 0 25px rgba(255,0,0,.4)}
-.box h2{font-size:14px;border-bottom:1px solid #ff1a1a;padding-bottom:8px;margin-bottom:8px;color:#fff;text-align:center}
-.box button{display:block;width:100%;background:transparent;border:1px solid #ff1a1a;color:#ff6b6b;padding:9px;margin:6px 0;font-family:inherit;font-size:13px;cursor:pointer;text-align:left}
+.sub{margin-top:6px;letter-spacing:5px;font-size:12px;color:#ff6b6b}
+.boxes{display:flex;gap:16px;margin-top:18px;width:min(780px,95vw)}
+.box{flex:1;border:2px solid #ff1a1a;background:rgba(20,0,0,.88);padding:14px;box-shadow:0 0 25px rgba(255,0,0,.4)}
+.box h2{font-size:13px;border-bottom:1px solid #ff1a1a;padding-bottom:8px;margin-bottom:8px;color:#fff;text-align:center}
+.box button{display:block;width:100%;background:transparent;border:1px solid #ff1a1a;color:#ff6b6b;padding:10px;margin:6px 0;font-family:inherit;font-size:13px;cursor:pointer;text-align:left}
 .box button:hover{background:#ff1a1a;color:#000}
 .box button b{color:#fff}
-.footer{margin-top:14px;font-size:12px;opacity:.8}
-#msg{margin-top:10px;height:18px;font-size:13px;color:#fff}
+#msg{margin-top:12px;min-height:20px;font-size:13px;color:#fff;text-align:center;padding:0 10px}
+.footer{margin-top:8px;font-size:11px;opacity:.7;letter-spacing:2px}
 @media(max-width:600px){.boxes{flex-direction:column}}
 </style>
 </head>
@@ -40,24 +40,25 @@ h1 span{color:#ff1a1a}
 
 <div id="main">
 <h1><span>F</span>SOCIETY</h1>
+<div class="sub">OSINT TERMINAL // VISUAL ONLY</div>
 <div class="boxes">
 <div class="box">
-<h2>[ 01 ] MAIN MENU</h2>
-<button onclick="say('>> SYSTEM ONLINE')"><b>01.</b> DASHBOARD</button>
-<button onclick="say('>> THEME: RED MATRIX')"><b>02.</b> THEME SETTINGS</button>
-<button onclick="say('>> PROFILE: 0nxghtm4re')"><b>03.</b> PROFILE</button>
-<button onclick="say('>> MADE BY 0nxghtm4re')"><b>04.</b> ABOUT</button>
+<h2>[ 01 ] MAIN MENU - OSINT</h2>
+<button onclick="say('>> USERNAME SEARCH // ENTER USERNAME')"><b>01.</b> USERNAME SEARCH</button>
+<button onclick="say('>> EMAIL LOOKUP // ENTER EMAIL')"><b>02.</b> EMAIL LOOKUP</button>
+<button onclick="say('>> PHONE LOOKUP // ENTER NUMBER')"><b>03.</b> PHONE LOOKUP</button>
+<button onclick="say('>> DOMAIN INFO // ENTER DOMAIN')"><b>04.</b> DOMAIN INFO</button>
 </div>
 <div class="box">
-<h2>[ 02 ] TOOLS // VISUAL</h2>
-<button onclick="say('>> TERMINAL MODE: ON')"><b>01.</b> TERMINAL</button>
-<button onclick="say('>> MATRIX RAIN: RESTARTED')"><b>02.</b> MATRIX RAIN</button>
-<button onclick="say('>> GLITCH EFFECT: ON')"><b>03.</b> GLITCH FX</button>
-<button onclick="say('>> FSOCIETY v1.0')"><b>04.</b> VERSION INFO</button>
+<h2>[ 02 ] TOOLS - OSINT</h2>
+<button onclick="say('>> IP LOOKUP // ENTER IP ADDRESS')"><b>01.</b> IP LOOKUP</button>
+<button onclick="say('>> SOCIAL MEDIA SEARCH // ENTER USERNAME')"><b>02.</b> SOCIAL MEDIA SEARCH</button>
+<button onclick="say('>> IMAGE SEARCH // UPLOAD IMAGE')"><b>03.</b> REVERSE IMAGE SEARCH</button>
+<button onclick="say('>> BREACH CHECK // ENTER EMAIL')"><b>04.</b> DATA BREACH CHECK</button>
 </div>
 </div>
-<div id="msg">made by 0nxghtm4re // FSOCIETY</div>
-<div class="footer">PRESS ANY BUTTON - VISUAL ONLY</div>
+<div id="msg">made by 0nxghtm4re // SELECT A TOOL</div>
+<div class="footer">MADE BY 0nxghtm4re - VISUAL DEMO ONLY</div>
 </div>
 
 <script>
